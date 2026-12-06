@@ -19,8 +19,8 @@ class RoomSizes_model extends CI_Model
         $this->db->select('BaseTbl.sizeId, BaseTbl.sizeTitle, BaseTbl.sizeDescription');
         $this->db->from('ldg_room_sizes as BaseTbl');
         if(!empty($searchText)) {
-            $likeCriteria = "(BaseTbl.sizeDescription  LIKE '%".$searchText."%'
-                            OR  BaseTbl.sizeTitle  LIKE '%".$searchText."%')";
+            $likeCriteria = "(BaseTbl.sizeDescription  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.sizeTitle  LIKE '%".$this->db->escape_str($searchText)."%')";
             $this->db->where($likeCriteria);
         }
         $this->db->where('BaseTbl.isDeleted', 0);
@@ -41,8 +41,8 @@ class RoomSizes_model extends CI_Model
         $this->db->select('BaseTbl.sizeId, BaseTbl.sizeTitle, BaseTbl.sizeDescription');
         $this->db->from('ldg_room_sizes as BaseTbl');
         if(!empty($searchText)) {
-            $likeCriteria = "(BaseTbl.sizeDescription  LIKE '%".$searchText."%'
-                            OR  BaseTbl.sizeTitle  LIKE '%".$searchText."%')";
+            $likeCriteria = "(BaseTbl.sizeDescription  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.sizeTitle  LIKE '%".$this->db->escape_str($searchText)."%')";
             $this->db->where($likeCriteria);
         }
         $this->db->where('BaseTbl.isDeleted', 0);

@@ -95,7 +95,7 @@ class Booking_model extends CI_Model
         $this->db->from('ldg_customer');
         $this->db->where('isDeleted', 0);
         if(!empty($customerName)) {
-            $likeCriteria = "(customerName LIKE '%".$customerName."%')";
+            $likeCriteria = "(customerName LIKE '%".$this->db->escape_str($customerName)."%')";
             $this->db->where($likeCriteria);
         }
         $query = $this->db->get();

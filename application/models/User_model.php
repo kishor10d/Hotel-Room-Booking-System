@@ -20,9 +20,9 @@ class User_model extends CI_Model
         $this->db->from('ldg_users as BaseTbl');
         $this->db->join('ldg_roles as Role', 'Role.roleId = BaseTbl.roleId','left');
         if(!empty($searchText)) {
-            $likeCriteria = "(BaseTbl.userEmail  LIKE '%".$searchText."%'
-                            OR  BaseTbl.userName  LIKE '%".$searchText."%'
-                            OR  BaseTbl.userPhone  LIKE '%".$searchText."%')";
+            $likeCriteria = "(BaseTbl.userEmail  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.userName  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.userPhone  LIKE '%".$this->db->escape_str($searchText)."%')";
             $this->db->where($likeCriteria);
         }
         $this->db->where('BaseTbl.isDeleted', 0);
@@ -45,9 +45,9 @@ class User_model extends CI_Model
         $this->db->from('ldg_users as BaseTbl');
         $this->db->join('ldg_roles as Role', 'Role.roleId = BaseTbl.roleId','left');
         if(!empty($searchText)) {
-            $likeCriteria = "(BaseTbl.userEmail  LIKE '%".$searchText."%'
-                            OR  BaseTbl.userName  LIKE '%".$searchText."%'
-                            OR  BaseTbl.userPhone  LIKE '%".$searchText."%')";
+            $likeCriteria = "(BaseTbl.userEmail  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.userName  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.userPhone  LIKE '%".$this->db->escape_str($searchText)."%')";
             $this->db->where($likeCriteria);
         }
         $this->db->where('BaseTbl.isDeleted', 0);
