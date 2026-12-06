@@ -19,9 +19,9 @@ class Floors_model extends CI_Model
         $this->db->select('BaseTbl.floorId, BaseTbl.floorCode, BaseTbl.floorDescription, BaseTbl.floorName');
         $this->db->from('ldg_floor as BaseTbl');
         if(!empty($searchText)) {
-            $likeCriteria = "(BaseTbl.floorCode  LIKE '%".$searchText."%'
-                            OR  BaseTbl.floorName  LIKE '%".$searchText."%'
-                            OR  BaseTbl.floorDescription  LIKE '%".$searchText."%')";
+            $likeCriteria = "(BaseTbl.floorCode  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.floorName  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.floorDescription  LIKE '%".$this->db->escape_str($searchText)."%')";
             $this->db->where($likeCriteria);
         }
         $this->db->where('BaseTbl.isDeleted', 0);
@@ -42,9 +42,9 @@ class Floors_model extends CI_Model
         $this->db->select('BaseTbl.floorId, BaseTbl.floorCode, BaseTbl.floorDescription, BaseTbl.floorName');
         $this->db->from('ldg_floor as BaseTbl');
         if(!empty($searchText)) {
-            $likeCriteria = "(BaseTbl.floorCode  LIKE '%".$searchText."%'
-                            OR  BaseTbl.floorName  LIKE '%".$searchText."%'
-                            OR  BaseTbl.floorDescription  LIKE '%".$searchText."%')";
+            $likeCriteria = "(BaseTbl.floorCode  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.floorName  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.floorDescription  LIKE '%".$this->db->escape_str($searchText)."%')";
             $this->db->where($likeCriteria);
         }
         $this->db->where('BaseTbl.isDeleted', 0);

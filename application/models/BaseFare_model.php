@@ -21,7 +21,7 @@ class BaseFare_model extends CI_Model
         $this->db->join('ldg_room_sizes AS RS', 'RS.sizeId = BaseTbl.sizeId');
         $this->db->where('BaseTbl.isDeleted', 0);
         if(!empty($searchText)){
-            $this->db->where('RS.sizeDescription LIKE "%'.$searchText.'%"');
+            $this->db->where('RS.sizeDescription LIKE "%'.$this->db->escape_str($searchText).'%"');
         }        
         if(!empty($searchRoomSizeId)){
             $this->db->where('BaseTbl.sizeId', $searchRoomSizeId);
@@ -46,7 +46,7 @@ class BaseFare_model extends CI_Model
         $this->db->join('ldg_room_sizes AS RS', 'RS.sizeId = BaseTbl.sizeId');
         $this->db->where('BaseTbl.isDeleted', 0);
         if(!empty($searchText)){
-            $this->db->where('RS.sizeDescription LIKE "%'.$searchText.'%"');
+            $this->db->where('RS.sizeDescription LIKE "%'.$this->db->escape_str($searchText).'%"');
         }        
         if(!empty($searchRoomSizeId)){
             $this->db->where('BaseTbl.sizeId', $searchRoomSizeId);

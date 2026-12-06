@@ -23,7 +23,7 @@ class Rooms_model extends CI_Model
         $this->db->join('ldg_floor AS FR', 'FR.floorId = BaseTbl.floorId');
         $this->db->where('BaseTbl.isDeleted', 0);
         if(!empty($searchText)){
-            $this->db->where('BaseTbl.roomNumber LIKE "%'.$searchText.'%" OR RS.sizeDescription LIKE "%'.$searchText.'%"');
+            $this->db->where('BaseTbl.roomNumber LIKE "%'.$this->db->escape_str($searchText).'%" OR RS.sizeDescription LIKE "%'.$this->db->escape_str($searchText).'%"');
         }
         if(!empty($searchFloorId)){
             $this->db->where('BaseTbl.floorId', $searchFloorId);
@@ -53,7 +53,7 @@ class Rooms_model extends CI_Model
         $this->db->join('ldg_floor AS FR', 'FR.floorId = BaseTbl.floorId');
         $this->db->where('BaseTbl.isDeleted', 0);
         if(!empty($searchText)){
-            $this->db->where('BaseTbl.roomNumber LIKE "%'.$searchText.'%" OR RS.sizeDescription LIKE "%'.$searchText.'%"');
+            $this->db->where('BaseTbl.roomNumber LIKE "%'.$this->db->escape_str($searchText).'%" OR RS.sizeDescription LIKE "%'.$this->db->escape_str($searchText).'%"');
         }
         if(!empty($searchFloorId)){
             $this->db->where('BaseTbl.floorId', $searchFloorId);

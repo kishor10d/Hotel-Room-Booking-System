@@ -19,10 +19,10 @@ class Customer_model extends CI_Model
         $this->db->select('BaseTbl.customerId, BaseTbl.customerName, BaseTbl.customerAddress, BaseTbl.customerPhone, BaseTbl.customerEmail');
         $this->db->from('ldg_customer as BaseTbl');
         if(!empty($searchText)) {
-            $likeCriteria = "(BaseTbl.customerName  LIKE '%".$searchText."%'
-                            OR  BaseTbl.customerAddress  LIKE '%".$searchText."%'
-                            OR  BaseTbl.customerEmail  LIKE '%".$searchText."%'
-                            OR  BaseTbl.customerPhone  LIKE '%".$searchText."%')";
+            $likeCriteria = "(BaseTbl.customerName  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.customerAddress  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.customerEmail  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.customerPhone  LIKE '%".$this->db->escape_str($searchText)."%')";
             $this->db->where($likeCriteria);
         }
         $this->db->where('BaseTbl.isDeleted', 0);
@@ -43,10 +43,10 @@ class Customer_model extends CI_Model
         $this->db->select('BaseTbl.customerId, BaseTbl.customerName, BaseTbl.customerAddress, BaseTbl.customerPhone, BaseTbl.customerEmail');
         $this->db->from('ldg_customer as BaseTbl');
         if(!empty($searchText)) {
-            $likeCriteria = "(BaseTbl.customerName  LIKE '%".$searchText."%'
-                            OR  BaseTbl.customerAddress  LIKE '%".$searchText."%'
-                            OR  BaseTbl.customerEmail  LIKE '%".$searchText."%'
-                            OR  BaseTbl.customerPhone  LIKE '%".$searchText."%')";
+            $likeCriteria = "(BaseTbl.customerName  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.customerAddress  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.customerEmail  LIKE '%".$this->db->escape_str($searchText)."%'
+                            OR  BaseTbl.customerPhone  LIKE '%".$this->db->escape_str($searchText)."%')";
             $this->db->where($likeCriteria);
         }
         $this->db->where('BaseTbl.isDeleted', 0);
